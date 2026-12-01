@@ -1,0 +1,11 @@
+{
+  "name": "最速日めくり 2026",
+  "short_name": "最速日めくり",
+  "description": "2026年12月の日めくりタイムアタック",
+  "lang": "ja",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "orientation": "portrait"
+}

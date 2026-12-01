@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="description" content="2026年12月の日めくりカレンダーを最速でめくるモバイルゲーム" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@600;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E9%80%9F&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>最速日めくり 2026</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="festival" id="festival" aria-hidden="true"></div>
+      <header class="game-header" aria-label="ゲーム情報">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div>
+            <p class="eyebrow">DECEMBER 2026</p>
+            <h1>最速日めくり</h1>
+          </div>
+        </div>
+        <button class="sound-button" id="soundButton" type="button" aria-label="効果音をオフにする" aria-pressed="true">
+          <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.2-.9a6 6 0 0 1 0 7.8M18.8 5.5a10 10 0 0 1 0 13"/></svg>
+          <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1 5 5m0-5-5 5"/></svg>
+        </button>
+      </header>
+
+      <section class="score-strip" aria-label="タイムと進捗">
+        <div class="score-block">
+          <span class="score-label">TIME</span>
+          <strong id="timer">0.000</strong><small>秒</small>
+        </div>
+        <div class="score-divider" aria-hidden="true"></div>
+        <div class="score-block score-block--right">
+          <span class="score-label">BEST</span>
+          <strong id="bestTime">--.---</strong><small>秒</small>
+        </div>
+      </section>
+
+      <section class="play-area" id="playArea" aria-label="日めくりカレンダー">
+        <div class="calendar-stage" id="calendarStage">
+          <div class="calendar-shadow" aria-hidden="true"></div>
+          <div class="calendar-board" aria-hidden="true">
+            <div class="board-header">
+              <i class="staple"></i>
+              <small>毎度ありがとうございます</small>
+              <b>丸福商店</b>
+              <i class="staple"></i>
+            </div>
+          </div>
+          <div class="calendar-pad" id="calendarPad">
+            <div class="pad-edge" aria-hidden="true"></div>
+            <article class="calendar-card" id="calendarCard" aria-live="polite">
+              <header class="page-head">
+                <p class="page-month"><b>12</b><span>月</span><small>師走</small></p>
+                <p class="page-year"><span>令和八年</span><span>2026・丙午</span></p>
+              </header>
+              <div class="page-body">
+                <p class="page-side">
+                  <span class="rokuyo" id="rokuyo">友引</span>
+                </p>
+                <div class="date-number" id="dateNumber">1</div>
+                <p class="page-side">
+                  <span class="kanshi" id="kanshi">己酉</span>
+                </p>
+              </div>
+              <p class="weekday"><b id="weekdayKanji">火</b><span>曜日</span><small id="weekdayEn">TUESDAY</small></p>
+              <footer class="page-foot">
+                <p class="page-event" id="pageEvent">映画の日</p>
+                <p class="page-motto" id="pageMotto">光陰矢の如し</p>
+              </footer>
+              <p class="gesture-hint"><span aria-hidden="true">⌃</span> 上にスワイプ または タップ</p>
+            </article>
+            <div class="tear-stubs" id="tearStubs" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressText">1 / 31</span>
+            <span id="remainingText">残り31枚</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        </div>
+      </section>
+
+      <section class="screen-overlay is-visible" id="startScreen" aria-labelledby="startTitle">
+        <div class="overlay-card">
+          <p class="overlay-kicker">31 DAYS · TIME ATTACK</p>
+          <h2 id="startTitle">12月を、<br /><em>一気にめくれ。</em></h2>
+          <p class="overlay-copy">12月1日から31日まで、カレンダーをすべてめくる速さを競います。</p>
+          <div class="how-to">
+            <div><span aria-hidden="true">☝</span><p><b>タップ</b><small>カードのどこでも</small></p></div>
+            <div class="or">または</div>
+            <div><span class="swipe-icon" aria-hidden="true">⌃</span><p><b>スワイプ</b><small>上方向へ</small></p></div>
+          </div>
+          <button class="primary-button" id="startButton" type="button">挑戦する</button>
+          <p class="best-note" id="startBest">ベスト記録はまだありません</p>
+        </div>
+      </section>
+
+      <section class="countdown" id="countdown" aria-live="assertive" aria-hidden="true"><span>3</span></section>
+
+      <section class="screen-overlay result-screen" id="resultScreen" aria-labelledby="resultTitle">
+        <div class="overlay-card result-card">
+          <p class="overlay-kicker" id="resultKicker">FINISH!</p>
+          <h2 id="resultTitle">あけまして<br />おめでとうございます</h2>
+          <div class="result-time"><strong id="resultTime">0.000</strong><span>秒</span></div>
+          <p class="record-message" id="recordMessage">ナイスチャレンジ！</p>
+          <div class="result-stats">
+            <div><span>BEST</span><b id="resultBest">--.---</b></div>
+            <div><span>1枚平均</span><b id="averageTime">-.---</b></div>
+          </div>
+          <button class="primary-button" id="retryButton" type="button">もう一度挑戦</button>
+          <a class="tweet-button" id="tweetLink" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            記録をツイート
+          </a>
+          <button class="text-button" id="shareButton" type="button">結果をシェア</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </main>
+    <script src="festival.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
